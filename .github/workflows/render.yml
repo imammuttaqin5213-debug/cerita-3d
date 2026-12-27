@@ -2,7 +2,6 @@
 name: render
 on:
   push:
-    branches: ['**'] # tag rilis tidak ikut memicu render
     paths: [antrean.txt]
 permissions:
   contents: write
