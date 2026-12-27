@@ -3,12 +3,13 @@ const B = { p: [-.4, 0, 3.4], r: 0 }, takut = { ...duduk, rt: { ...duduk.rt, f: 
 const mbahD = { p: [1.8, .1, .1], pose: 'duduk', f: 'serius', senter: 0, r: -8 };
 const K = { judul: 'ATURAN RONDA', baris: ['1. Kentongan bunyi|    sendiri? DIAM.', '2. Jangan masuk|    rumah kosong.', '3. Jam 12, hitung!|    Harus EMPAT.'] };
 export default {
-  judul: 'PERONDA KELIMA', part: 1, wav: 'au/p1.wav', words: 'au/p1.words.json', speed: 1.14, hot: ['lima', 'kosong', 'jangan', 'sendiri'],
+  judul: 'PERONDA KELIMA', part: 1, hook: 'KALAU JADI LIMA,|JANGAN TOLEH!', wav: 'au/p1.wav', words: 'au/p1.words.json', speed: 1.14, hot: ['lima', 'kosong', 'jangan', 'sendiri'],
   text: 'Di kampungku, peronda malam cuma empat orang. Kalau kamu menghitung lima, pura-pura saja tidak tahu. Namaku Bimo, dan ini malam pertamaku jaga ronda. Pak RT langsung memberiku kertas kusam. Isinya tiga aturan. Aturan pertama, kalau kentongan bunyi sendiri, jangan dibalas. Aturan kedua, jangan pernah masuk ke rumah kosong di ujung gang. Aturan ketiga, jam dua belas malam, hitung jumlah peronda. Harus empat. Aku tertawa. Tapi Pak RT tidak. Jam sebelas, semua masih aman. Ucup malah sudah tidur sambil memeluk termos. Lalu, jam dua belas tepat. Tok. Tok. Tok. Kentongan itu berbunyi sendiri. Padahal tidak ada yang memukulnya. Tanganku gemetar. Aku mulai menghitung. Satu, Pak RT. Dua, Mang Dedi. Tiga, Ucup yang masih ngorok. Empat, aku. Lima. Di ujung bangku, ada kakek tua bersarung, duduk diam, menatapku. Aku berbisik, Pak RT, itu siapa? Pak RT menunduk, wajahnya pucat. Jangan dilihat, Bim. Kakek itu berdiri, menyalakan senter tua, lalu berjalan ke ujung gang. Ke rumah kosong itu. Dan sebelum hilang di balik kabut, dia menoleh, lalu memanggil namaku.',
   dialog: [{ wav: 'au/m1.wav', siapa: 'mbah', teks: 'Bimo... ikut Mbah.' }],
   kartu: ['BERSAMBUNG', 'KAMU BERANI IKUT?', 'LANJUT PART 2'],
   shots: [
-    { at: 0, cam: { p: [5, 3.6, 14], p2: [1.6, 2.5, 9.5], l: [0, 2, 0], fov: 48 }, act: { ...duduk, bimo: { ...B } } },
+    { at: 0, cam: { muka: 'mbah', jarak: 4.2, jarak2: 2.2, sudut: 16, sudut2: -4, rim: [3.4, 2.4, 1.6] }, act: { mbah: mbahD, ...duduk }, fx: { gelap: 1, guncang: .12 } },
+    { at: 'peronda malam', masuk: 'cambuk', cam: { p: [5, 3.6, 14], p2: [1.6, 2.5, 9.5], l: [0, 2, 0], fov: 48 }, act: { ...duduk, bimo: { ...B } } },
     { at: 'kalau kamu', cam: { p: [7.6, 1.5, -5], p2: [7.3, 1.6, -10], l: [7, 1.7, -20], fov: 42, rim: [7.6, 1, -15.6] }, act: { mbah: { p: [7, 0, -18], r: 0, f: 'serius', senter: 1, arah: [7, .5, -10] } }, angka: ['5?', '#ff3b30'], fx: { gelap: 1, kabut: 1 } },
     { at: 'namaku bimo', cam: { muka: 'bimo', jarak: 4.6, jarak2: 3.6, sudut: 12 }, act: { ...duduk, bimo: { ...B, f: 'senang' } } },
     { at: 'pak rt langsung', cam: { p: [.6, 2.3, 8.3], p2: [.1, 2.2, 7.6], l: [-.4, 1.7, 3], fov: 44 }, act: { dedi: duduk.dedi, ucup: duduk.ucup, rt: { p: [-1.35, 0, 3.2], r: 65, pose: 'tunjuk', f: 'serius' }, bimo: { p: [.6, 0, 3.2], r: -55, pose: 'pegang', f: 'netral' } } },

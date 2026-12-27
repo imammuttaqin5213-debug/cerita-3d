@@ -23,6 +23,7 @@ const at = (x) => { if (typeof x === 'number') return x; if (x[0] === '@') { con
 const shots = ep.shots.map((s) => ({ ...s, t: at(s.at) + (s.d || 0) })); shots[0].t = 0;
 const akhir = Math.max(wt[n - 1][1], ...ins.map((d) => d.t + d.dur)) + 0.45, dur = Math.ceil((akhir + (ep.ekor || 3.2)) * 30) / 30;
 for (let i = 1; i < shots.length; i++) if (shots[i].t <= shots[i - 1].t) throw Error(`urutan shot salah: ${shots[i].at}`);
+if (!ep.hook) throw Error('hook wajib diisi (teks besar 3 detik pertama)');
 cur = 0; const sfx = (ep.sfx || []).map((s) => ({ ...s, t: at(s.at) + (s.d || 0) + 0.1 })); cur = 0; const mood = ep.musik.map((x) => ({ ...x, t: at(x.at) }));
 
 /* ---- audio ---- */
@@ -64,6 +65,6 @@ let last = 0, sh = 0; const parts = ins.concat([{ cut: nar.length / SR, dur: 0 }
 const vo = Float32Array.from(mix); let e = 0; for (let i = 0; i < N; i++) { e = Math.max(Math.abs(vo[i]), e * 0.99994); mix[i] = vo[i] + mus[i] * 0.62 * (1 - 0.45 * Math.min(1, e * 4)); }
 for (const s of sfx) add(mix, F[s.s](), s.t, (s.g ?? 1) * 0.42);
 fs.writeFileSync(`data/${id}.f32`, Buffer.from(mix.buffer)); run('ffmpeg', ['-v', 'error', '-y', '-f', 'f32le', '-ar', SR, '-ac', '1', '-i', `data/${id}.f32`, '-af', 'loudnorm=I=-14:TP=-1.2:LRA=9,volume=2dB,alimiter=limit=0.87:level=false,aresample=48000', '-ac', '2', `data/${id}.wav`]); fs.unlinkSync(`data/${id}.f32`);
-fs.writeFileSync(`data/${id}.json`, JSON.stringify({ judul: ep.judul, part: ep.part, kartu: ep.kartu, cast: ep.cast, shots, caps, dur, akhir }));
+fs.writeFileSync(`data/${id}.json`, JSON.stringify({ judul: ep.judul, hook: ep.hook, set: ep.set, gaya: ep.gaya, olah: ep.olah, bahan: ep.bahan, papan: ep.papan, part: ep.part, kartu: ep.kartu, cast: ep.cast, shots, caps, dur, akhir }));
 console.log(id, 'durasi', dur.toFixed(1), 'shot', shots.length, 'kata tak cocok', miss, 'shot terpanjang', Math.max(...shots.map((s, i) => (shots[i + 1]?.t ?? akhir) - s.t)).toFixed(1));
 if (akhir < 50) throw Error('durasi isi di bawah 50 detik');

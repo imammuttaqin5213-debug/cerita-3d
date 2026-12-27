@@ -12,6 +12,20 @@ Isi: `engine.js` (dunia, tokoh, kamera, cahaya, caption), `build.mjs` (linimasa,
 7. Render video TIDAK di mesin ini. Ubah suara jadi mp3 (`ffmpeg -i data/<id>.wav -b:a 192k data/<id>.mp3`), isi `antrean.txt` (baris 1 nama rilis, lalu 1-3 id episode; hanya huruf kecil, angka, strip), lalu commit `data/<id>.json`, `data/<id>.mp3`, `<id>.mjs`, `engine.js`, `antrean.txt` ke cabang `claude/<nama-rilis>` dan push. GitHub Actions (`.github/workflows/render.yml`) merender di banyak mesin.
 8. Hasilnya `https://github.com/imammuttaqin5213-debug/cerita-3d/releases/download/<nama-rilis>/<id>.mp4`. Tunggu sampai `curl -sIL` memberi 200 (cek tiap 60 detik). Status: `https://api.github.com/repos/imammuttaqin5213-debug/cerita-3d/actions/runs?per_page=3`. Nama rilis dan id harus baru setiap kali.
 
+## Hook dan retensi (wajib)
+- `hook: 'BARIS SATU|BARIS DUA'` = teks besar 3 detik pertama, terlihat sejak frame 0. Maksimal 2 baris, 2-4 kata per baris: pertanyaan, larangan, atau hal mustahil. Jangan ulangi kalimat narasi.
+- Kalimat narasi pertama maksimal 10 kata dan langsung ke kejadian paling aneh/tegang. Tanpa salam, tanpa perkenalan. Shot pertama = wajah dekat atau kejadian mustahil, dengan gerak kamera.
+- Ganti shot tiap 1,5-3,5 detik; selalu ada yang bergerak. Ada kejutan baru tiap 8-12 detik. Selingi tegang dengan lucu. Part 1 dan 2 berakhir tepat sebelum jawaban.
+
+## Gaya (ganti tiap seri, boleh berubah di tengah cerita)
+- `bahan` (per episode, sama untuk 3 part): `biasa`, `komik` (toon + garis tepi), `mainan` (plastik mengilap), `tanahliat` (stop motion).
+- `gaya` (episode atau per shot): `malam`, `siang`, `senja`, `neon`, `merah` (bahaya), `mimpi` (pastel).
+- `olah` (episode atau per shot): `komik`, `vhs`, `film`, `bw` (kilas balik), `mimpi`, `miniatur`. Jangan gabung `merah` dengan `bw`.
+- `set` (episode atau per shot): `kampung`, `rumah`, `kelas` (`papan: 'TEKS|BARIS 2'`), `hutan`, `kota`. Semua memakai koordinat lokal; di kelas tokoh berdiri di z -3..0, di hutan dan kota sepanjang x 0, di kampung jalan ada di x 7.
+- `masuk` (per shot, transisi): `zum`, `putar`, `cambuk`, `glitch`, `kilat`. Pakai di momen penting, bukan tiap shot.
+- `fx` tambahan: `garis: 1` (garis kecepatan), `ledak: 1` atau warna, `petir: 1`. Pose tambahan: `tinju angkat jatuh joget`. Kamera `sudut2` = mengitari tokoh.
+- Aura membuat warna tokoh pucat di gaya terang; pakai sebentar.
+
 ## Data episode
 - `at`: 1-3 kata berurutan dari naskah (huruf kecil, tanpa tanda baca; `tiba-tiba` ditulis `tibatiba`), `0` untuk awal, atau `'@1'` untuk dialog sisipan ke-1. Urutan harus maju.
 - `dialog`: `{ wav, siapa, teks, setelah: 'dua kata' }`; tanpa `setelah` berarti di akhir. Tokoh `siapa` otomatis menggerakkan mulut.
@@ -23,4 +37,4 @@ Isi: `engine.js` (dunia, tokoh, kamera, cahaya, caption), `build.mjs` (linimasa,
 - `fx`: gelap kabut kilat guncang terus kedip kentongan api asap nangis:'nama' pudar jendelaApi, `aura: ['nama', '#5fd0ff']` (kekuatan super menyala).
 - `angka: ['3', '#ff3b30']`, `kertas: { judul, baris, n, masuk }`, `set: 'rumah'` untuk interior (default kampung; interior z +4.4 = pintu).
 - musik: misteri tegang lucu haru. sfx: tok tok3 titir jreng naik brak kriet kresek ayam dug api klik wus ngorok boing lonceng.
-- Latar baru (sekolah, kelas, hutan, pasar, pantai): tambah fungsi `setX()` di `engine.js` meniru `setRumah()`, daftarkan di `init` (`sets.x`), beri posisi x sendiri (mis. 400) dan sesuaikan `ox` serta `visible` di `render`. Selalu cek gambar per shot.
+- Latar baru (pasar, pantai, luar angkasa, bawah laut): tambah fungsi `setX()` di `engine.js` meniru `setHutan()`, lalu daftarkan di `LATAR` dengan posisi x sendiri (mis. 1000). Gaya cahaya baru: tambah baris di `GAYA`. Selalu cek gambar per shot.

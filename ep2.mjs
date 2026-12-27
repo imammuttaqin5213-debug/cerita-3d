@@ -2,7 +2,7 @@ import { duduk } from './ep1.mjs';
 const G = { gelap: 1, kabut: 1 }, takut = { rt: { ...duduk.rt, f: 'takut' }, dedi: { ...duduk.dedi, f: 'takut' }, ucup: duduk.ucup };
 const mb = { f: 'haru', senter: 1 };
 export default {
-  judul: 'PERONDA KELIMA', part: 2, wav: 'au/p2.wav', words: 'au/p2.words.json', speed: 1.12, hot: ['jangan', 'kresek', 'brak', 'kosong', 'dicoret', 'lima'],
+  judul: 'PERONDA KELIMA', part: 2, hook: 'KENAPA DIA|TAHU NAMAKU?!', wav: 'au/p2.wav', words: 'au/p2.words.json', speed: 1.12, hot: ['jangan', 'kresek', 'brak', 'kosong', 'dicoret', 'lima'],
   text: 'Kakek misterius itu tahu namaku. Padahal aku belum pernah bertemu dengannya. Pak RT bilang, jangan ikut. Mang Dedi sudah sembunyi di balik tiang. Ucup? Masih tidur. Tapi entah kenapa, kakiku melangkah sendiri. Gang itu gelap. Cuma ada cahaya senter kecil, jauh di depan. Setiap aku berhenti, cahaya itu ikut berhenti. Seperti sedang menungguku. Lalu, kresek! Ada yang bergerak di semak. Aku hampir pingsan. Ternyata cuma ayam. Ayamnya Pak RT. Dia juga kaget melihatku. Akhirnya aku sampai di rumah kosong itu. Pintunya terbuka pelan. Di dalam, ada meja dengan lima gelas kopi. Semuanya masih hangat. Di dinding, ada foto lama. Lima peronda muda, sedang tersenyum. Tapi empat wajah di foto itu sudah dicoret. Hanya satu yang belum. Brak! Pintu di belakangku tertutup. Cahaya senter menyala, tepat di wajahku. Kakek itu berdiri di sana. Matanya basah. Dia tersenyum, lalu berkata pelan.',
   dialog: [{ wav: 'au/m2.wav', siapa: 'mbah', teks: 'Akhirnya... ada yang datang juga.' }],
   kartu: ['BERSAMBUNG', 'SIAPA KAKEK ITU?', 'LANJUT PART 3'],
