@@ -9,7 +9,8 @@ Isi: `engine.js` (dunia, tokoh, kamera, cahaya, caption), `build.mjs` (linimasa,
 4. Tulis `<id>.mjs` meniru `ep1.mjs`. `text` harus sama persis dengan naskah narasi. Caption, shot, efek, dan musik ditempel ke kata lewat `at`.
 5. `node build.mjs <id>` (gagal bila isi di bawah 50 detik, frasa tidak ada, atau urutan shot salah).
 6. `node render.mjs <id> cek` lalu LIHAT `out/<id>.jpg`: satu gambar per shot. Perbaiki wajah terpotong, layar kosong, tokoh tertutup, teks bertabrakan. Ulangi sampai bersih.
-7. `SCALE=0.6667 WORKERS=<jumlah inti> node render.mjs <id>` menghasilkan `out/<id>.mp4`. Jalankan di latar belakang bila lama.
+7. Render video TIDAK di mesin ini. Ubah suara jadi mp3 (`ffmpeg -i data/<id>.wav -b:a 192k data/<id>.mp3`), isi `antrean.txt` (baris 1 nama rilis, lalu 1-3 id episode; hanya huruf kecil, angka, strip), lalu commit `data/<id>.json`, `data/<id>.mp3`, `<id>.mjs`, `engine.js`, `antrean.txt` ke cabang `claude/<nama-rilis>` dan push. GitHub Actions (`.github/workflows/render.yml`) merender di banyak mesin.
+8. Hasilnya `https://github.com/imammuttaqin5213-debug/cerita-3d/releases/download/<nama-rilis>/<id>.mp4`. Tunggu sampai `curl -sIL` memberi 200 (cek tiap 60 detik). Status: `https://api.github.com/repos/imammuttaqin5213-debug/cerita-3d/actions/runs?per_page=3`. Nama rilis dan id harus baru setiap kali.
 
 ## Data episode
 - `at`: 1-3 kata berurutan dari naskah (huruf kecil, tanpa tanda baca; `tiba-tiba` ditulis `tibatiba`), `0` untuk awal, atau `'@1'` untuk dialog sisipan ke-1. Urutan harus maju.
