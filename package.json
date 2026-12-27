@@ -1,0 +1,9 @@
+{
+ "name": "cerita3d",
+ "private": true,
+ "dependencies": {
+  "@fontsource/luckiest-guy": "^6.0.0",
+  "playwright-core": "^1.66.1",
+  "three": "^0.188.0"
+ }
+}
