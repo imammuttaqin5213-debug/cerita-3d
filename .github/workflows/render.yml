@@ -1,0 +1,61 @@
+# Render tiap episode di antrean.txt (baris 1: nama rilis, baris berikutnya: id episode, paling banyak 3).
+name: render
+on:
+  push:
+    paths: [antrean.txt]
+permissions:
+  contents: write
+env:
+  POTONG: 6
+jobs:
+  siapkan:
+    runs-on: ubuntu-latest
+    outputs:
+      rilis: ${{ steps.a.outputs.rilis }}
+      id: ${{ steps.a.outputs.id }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: a
+        run: |
+          tr -d '\r' < antrean.txt | sed '/^$/d' > a.txt
+          if grep -qvE '^[a-z0-9-]{1,60}$' a.txt; then echo 'antrean.txt: hanya huruf kecil, angka, strip'; exit 1; fi
+          n=$(($(wc -l < a.txt) - 1)); if [ $n -lt 1 ] || [ $n -gt 3 ]; then echo 'antrean.txt: perlu 1-3 episode'; exit 1; fi
+          tail -n +2 a.txt | while read -r i; do test -f "data/$i.json" && test -f "data/$i.mp3" || { echo "data/$i.json atau .mp3 tidak ada"; exit 1; }; done
+          echo "rilis=$(head -1 a.txt)" >> "$GITHUB_OUTPUT"
+          echo "id=$(tail -n +2 a.txt | jq -Rnc '[inputs]')" >> "$GITHUB_OUTPUT"
+  render:
+    needs: siapkan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      matrix:
+        id: ${{ fromJSON(needs.siapkan.outputs.id) }}
+        bagian: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i --no-audit --no-fund && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && mkdir -p out
+      - run: CHROME=$(which google-chrome) node render.mjs ${{ matrix.id }} ${{ matrix.bagian }}/$POTONG
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ matrix.id }}.${{ matrix.bagian }}", path: out/*.mp4, retention-days: 3 }
+  terbitkan:
+    needs: [siapkan, render]
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RILIS: ${{ needs.siapkan.outputs.rilis }}
+      IDS: ${{ join(fromJSON(needs.siapkan.outputs.id), ' ') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: out, merge-multiple: true }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: |
+          for i in $IDS; do
+            for b in $(seq 0 $((POTONG - 1))); do echo "file '$i.$b.mp4'"; done > out/$i.txt
+            ffmpeg -v error -y -f concat -i out/$i.txt -i data/$i.mp3 -c:v copy -c:a aac -b:a 160k -shortest -movflags +faststart out/$i.mp4
+            test -z "$(ffmpeg -v error -i out/$i.mp4 -f null - 2>&1)"
+            awk -v a="$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/$i.mp4)" -v b="$(jq .dur data/$i.json)" 'BEGIN { print a, b; exit !(a > b - 0.5 && a >= 50) }'
+          done
+      - run: gh release create "$RILIS" $(for i in $IDS; do echo out/$i.mp4; done) --target "$GITHUB_SHA" --title "$RILIS" --notes "Dirender otomatis."

@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 const W = 1080, H = 1920;
-let renderer, scene, cam, out, ctx, EP, sets = {}, chars = {}, L = {}, P = {}, sceneScale = 1;
+let renderer, scene, cam, out, ctx, EP, sets = {}, chars = {}, L = {}, P = {}, sceneScale = 1, hemat = false, akhir3d = [-1, -1];
 const V = (a) => new THREE.Vector3(...a);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const ease = (x) => x * x * (3 - 2 * x);
@@ -238,13 +238,13 @@ const CAST = {
 };
 
 export async function init(ep, opt = {}) {
-  EP = ep; await document.fonts.load('40px Luckiest'); sceneScale = opt.scale || 1;
-  renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+  EP = ep; await document.fonts.load('40px Luckiest'); sceneScale = opt.scale || 1; hemat = !!opt.hemat;
+  renderer = new THREE.WebGLRenderer({ antialias: !opt.tanpaAA, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
   renderer.setSize(W * sceneScale, H * sceneScale, false); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.25;
   scene = new THREE.Scene(); cam = new THREE.PerspectiveCamera(50, W / H, 0.1, 260);
   sets.kampung = setKampung(); sets.rumah = setRumah(); Object.values(sets).forEach((s) => scene.add(s));
   const cast = { ...CAST, ...(EP.cast || {}) }; for (const k in cast) { chars[k] = makeChar(cast[k]); scene.add(chars[k].G); }
-  L.hemi = new THREE.HemisphereLight('#7f9be0', '#26362f', 1.15); L.moon = new THREE.DirectionalLight('#a9c0ff', 1.7); L.moon.castShadow = true; L.moon.shadow.mapSize.set(2048, 2048); L.moon.shadow.bias = -0.0006; L.moon.shadow.normalBias = 0.04; Object.assign(L.moon.shadow.camera, { left: -13, right: 13, top: 13, bottom: -13, near: 1, far: 70 });
+  L.hemi = new THREE.HemisphereLight('#7f9be0', '#26362f', 1.15); L.moon = new THREE.DirectionalLight('#a9c0ff', 1.7); L.moon.castShadow = true; L.moon.shadow.mapSize.setScalar(hemat ? 1024 : 2048); L.moon.shadow.bias = -0.0006; L.moon.shadow.normalBias = 0.04; Object.assign(L.moon.shadow.camera, { left: -13, right: 13, top: 13, bottom: -13, near: 1, far: 70 });
   L.pos = new THREE.PointLight('#ffc26b', 38, 15, 1.7); L.pos.position.set(0, 3.1, 0.7); L.l1 = new THREE.PointLight('#ffc878', 45, 16, 1.7); L.l1.position.set(8.2, 4.5, 7); L.l2 = new THREE.PointLight('#ffc878', 45, 16, 1.7); L.l2.position.set(5.9, 4.5, -13);
   L.api = new THREE.PointLight('#ff7a2a', 0, 26, 1.4); L.api.position.set(9, 2.6, -5.75); L.lilin = new THREE.PointLight('#ffb45e', 32, 15, 1.5); L.lilin.position.set(200, 2.3, -0.8); L.lilin.castShadow = false;
   L.senter = new THREE.SpotLight('#ffedb0', 0, 26, 0.42, 0.55, 1.1); L.rim = new THREE.PointLight('#8fb0ff', 0, 14, 1.4); scene.add(...Object.values(L), L.moon.target, L.senter.target);
@@ -295,7 +295,8 @@ export function render(t) {
   // zzz, air mata
   const u = s.act?.ucup; P.z.forEach((z, j) => { z.visible = u?.pose === 'tidur'; if (z.visible) { const q = (t * 0.45 + j / 3) % 1; z.position.set(u.p[0] + ox + 0.45 + q * 0.7, u.p[1] + 2.5 + q * 1.3, u.p[2] + 0.2); z.scale.setScalar(0.22 + q * 0.32); z.material.opacity = 1 - q; } });
   P.air.forEach((d, j) => { const who = fx.nangis; d.removeFromParent(); if (who && chars[who].G.visible) { chars[who].head.add(d); const q = (t * 0.6 + j * 0.45) % 1; d.position.set(j ? 0.17 : -0.17, 0.32 - q * 0.42, 0.41); d.scale.set(1, 1.5, 0.7); } });
-  renderer.render(scene, cam); ctx.drawImage(renderer.domElement, 0, 0, W, H); overlay(t, s, dt, k, fx); return out;
+  // hemat: gambar 3D 15 kali per detik, caption tetap 30
+  if (!hemat || i !== akhir3d[0] || t < akhir3d[1] || t - akhir3d[1] > 0.05) { renderer.render(scene, cam); akhir3d = [i, t]; } ctx.drawImage(renderer.domElement, 0, 0, W, H); overlay(t, s, dt, k, fx); return out;
 }
 
 function txt(s, x, y, size, fill = '#fff', stroke = '#0b0b12', lw = 0.2) { ctx.font = `${size}px Luckiest`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = size * lw; ctx.strokeStyle = stroke; ctx.strokeText(s, x, y); ctx.fillStyle = fill; ctx.fillText(s, x, y); }
