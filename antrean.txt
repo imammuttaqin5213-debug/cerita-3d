@@ -1,2 +1,4 @@
-uji-render
-uji-ep1
+tangan-magnet
+tangan-magnet-1
+tangan-magnet-2
+tangan-magnet-3

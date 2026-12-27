@@ -25,6 +25,8 @@ Isi: `engine.js` (dunia, tokoh, kamera, cahaya, caption), `build.mjs` (linimasa,
 - `masuk` (per shot, transisi): `zum`, `putar`, `cambuk`, `glitch`, `kilat`. Pakai di momen penting, bukan tiap shot.
 - `fx` tambahan: `garis: 1` (garis kecepatan), `ledak: 1` atau warna, `petir: 1`. Pose tambahan: `tinju angkat jatuh joget`. Kamera `sudut2` = mengitari tokoh.
 - Aura membuat warna tokoh pucat di gaya terang; pakai sebentar.
+- Tambahan seri "Tangan Magnet": `set: 'sekolah'` (lapangan, gedung, tiang bendera di z -5; `tiang: [derajat awal, akhir]` memiringkan tiang ke +z). `fx.tarik: ['nama', jumlah, [x,y,z] asal, sebaran]` + `tarikCepat` = benda besi terbang menempel ke tangan kanan tokoh. `act.bawa`: batu kaleng kompas teh obeng (di tangan), `act.kepala: 'gelas'`. `batu: { p, to, s, lin }` = batu meteor bercahaya di dunia. `kompas: [sudut awal, akhir]` dan `diagram: 'tarik'|'tolak'` = grafik edukasi 2D. `fx.geser` menggeser mobil di kota. Opsi tokoh: `kuncir`, `kacamata`, `gesper`.
+- Kamera `muka` dengan pose `tunjuk` sering tertutup lengan; geser `sudut` 30-60. Di kota kamera harus di x -6..6 (gedung mulai x 6.2).
 
 ## Data episode
 - `at`: 1-3 kata berurutan dari naskah (huruf kecil, tanpa tanda baca; `tiba-tiba` ditulis `tibatiba`), `0` untuk awal, atau `'@1'` untuk dialog sisipan ke-1. Urutan harus maju.
