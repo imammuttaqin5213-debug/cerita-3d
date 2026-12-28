@@ -31,4 +31,8 @@ Ciri visual: tokoh besar di tengah, warna elemen menyala, wajah ekspresif, langi
 - **Bukit yang Bernapas** (petualangan, sains): desa di punggung makhluk tidur yang mulai terbangun karena sampah.
 - **Jangan Jawab Panggilan Ketiga** (horor ringan): suara di kebun yang memanggil tiga kali, ternyata memperingatkan bahaya.
 
+- **Bulan Berhenti Berputar** (edukasi): tanya "bagaimana kalau", dijawab lewat petualangan. Periksa faktanya: Bulan menimbulkan pasang surut laut.
+- **Pahlawan Kostum Ayam** (lucu): anak salah pakai kostum di hari pahlawan sekolah, lalu benar-benar harus menolong.
+- **Robot yang Lupa Namanya** (persahabatan): robot tua hanya ingat satu hal, yaitu janji kepada seorang anak.
+
 Sesudah dipakai, tambahkan `(dipakai: nama-rilis)` di akhir barisnya. Tambah ide baru dari riset tiap run.

@@ -1,6 +1,6 @@
 # Mesin animasi cerita 3D (gaya balok, vertikal 1080x1920)
 
-Isi: `engine.js` (dunia, tokoh, kamera, cahaya, caption), `build.mjs` (linimasa, musik, efek suara), `render.mjs` (video), `ep1-3.mjs` (contoh lengkap serial "Peronda Kelima", JANGAN diunggah ulang).
+Isi: `engine.js` (dunia, tokoh, kamera, cahaya, caption), `skin.js` (skin tokoh), `JADWAL.md` (tema per tanggal), `build.mjs` (linimasa, musik, efek suara), `render.mjs` (video), `ep1-3.mjs` (contoh lengkap serial "Peronda Kelima", JANGAN diunggah ulang).
 
 ## Langkah per part
 1. `npm i` lalu, di Linux, `npx playwright-core install --with-deps chromium` (atau pakai Chromium yang ada lewat env `CHROME=/path/chrome`).
@@ -9,7 +9,7 @@ Isi: `engine.js` (dunia, tokoh, kamera, cahaya, caption), `build.mjs` (linimasa,
 4. Tulis `<id>.mjs` meniru `ep1.mjs`. `text` harus sama persis dengan naskah narasi. Caption, shot, efek, dan musik ditempel ke kata lewat `at`.
 5. `node build.mjs <id>` (gagal bila isi di bawah 50 detik, frasa tidak ada, atau urutan shot salah).
 6. `node render.mjs <id> cek` lalu LIHAT `out/<id>.jpg`: satu gambar per shot. Perbaiki wajah terpotong, layar kosong, tokoh tertutup, teks bertabrakan. Ulangi sampai bersih.
-7. Render video TIDAK di mesin ini. Ubah suara jadi mp3 (`ffmpeg -i data/<id>.wav -b:a 192k data/<id>.mp3`), isi `antrean.txt` (baris 1 nama rilis, lalu 1-3 id episode; hanya huruf kecil, angka, strip), lalu commit `data/<id>.json`, `data/<id>.mp3`, `<id>.mjs`, `engine.js`, `antrean.txt` ke cabang `claude/<nama-rilis>` dan push. GitHub Actions (`.github/workflows/render.yml`) merender di banyak mesin.
+7. Render video TIDAK di mesin ini. Ubah suara jadi mp3 (`ffmpeg -i data/<id>.wav -b:a 192k data/<id>.mp3`), isi `antrean.txt` (baris 1 nama rilis, lalu 1-3 id episode; hanya huruf kecil, angka, strip), lalu commit `data/<id>.json`, `data/<id>.mp3`, `<id>.mjs`, `engine.js`, `skin.js`, `antrean.txt` ke cabang `claude/<nama-rilis>` dan push. GitHub Actions (`.github/workflows/render.yml`) merender di banyak mesin.
 8. Hasilnya `https://github.com/imammuttaqin5213-debug/cerita-3d/releases/download/<nama-rilis>/<id>.mp4`. Tunggu sampai `curl -sIL` memberi 200 (cek tiap 60 detik). Status: `https://api.github.com/repos/imammuttaqin5213-debug/cerita-3d/actions/runs?per_page=3`. Nama rilis dan id harus baru setiap kali.
 
 ## Hook dan retensi (wajib)
@@ -26,8 +26,14 @@ Isi: `engine.js` (dunia, tokoh, kamera, cahaya, caption), `build.mjs` (linimasa,
 - `fx` tambahan: `garis: 1` (garis kecepatan), `ledak: 1` atau warna, `petir: 1`. Pose tambahan: `tinju angkat jatuh joget`. Kamera `sudut2` = mengitari tokoh.
 - Aura membuat warna tokoh pucat di gaya terang; pakai sebentar.
 - Tambahan seri "Tangan Magnet": `set: 'sekolah'` (lapangan, gedung, tiang bendera di z -5; `tiang: [derajat awal, akhir]` memiringkan tiang ke +z). `fx.tarik: ['nama', jumlah, [x,y,z] asal, sebaran]` + `tarikCepat` = benda besi terbang menempel ke tangan kanan tokoh. `act.bawa`: batu kaleng kompas teh obeng (di tangan), `act.kepala: 'gelas'`. `batu: { p, to, s, lin }` = batu meteor bercahaya di dunia. `kompas: [sudut awal, akhir]` dan `diagram: 'tarik'|'tolak'` = grafik edukasi 2D. `fx.geser` menggeser mobil di kota. Opsi tokoh: `kuncir`, `kacamata`, `gesper`.
-- **Skin elemen**: `elemen: 'api'` di `cast` (api air es petir angin tanah daun cahaya bayangan) memberi baju, rambut, warna mata, mahkota, lambang dada, dan partikel yang mengelilingi tokoh. `baju`, `rambut`, dll. boleh ditimpa. `act.jurus: 1` = elemen menyala di kedua tangan; `act.jurus: [x,y,z]` = semburan dari tangan kanan ke titik itu (pakai pose `tunjuk`, hadapkan `r` ke sana). Bayangan bagus di gaya terang, cahaya bagus di gaya malam.
-- **Skin zombie**: `zombie: 1` di `cast` (kulit hijau, jahitan, gigi satu, baju sobek; tanpa darah) dan pose `zombie` (tangan ke depan, sempoyongan). Untuk berubah atau sembuh, buat dua tokoh di `cast` (versi zombie dan manusia) dengan baju sama, lalu ganti di shot berikutnya dengan `masuk: 'kilat'`.
+- **Bentuk tokoh (wajib, semua seri)**: tokoh balok: badan kotak, lengan dan kaki balok penuh, kepala silinder bertepi bulat. Jangan mengubah proporsinya. Utamakan `bahan: 'biasa'` (cahaya dan kilau paling bagus). Jangan memakai logo, nama, atau aset gim apa pun.
+- **Skin** ada di `skin.js`. Pasang di `cast`; warna (`baju`, `rambut`, `kulit`, dll.) boleh ditimpa supaya tiap tokoh berbeda:
+  - `elemen`: api air es petir angin tanah daun cahaya bayangan. Tubuh berpola menyala, rambut, dan zirah sendiri. `act.jurus: 1` = energi di kedua tangan; `act.jurus: [x,y,z]` = semburan ke titik itu (pose `tunjuk`, hadapkan `r` ke sana); `act.wujud: 1` = WUJUD BANGKIT (sulur besar di punggung + kobaran dari tanah). Simpan `wujud` untuk puncak cerita dan hook. Kamera untuk `wujud`: jarak 7-8, `l` y 1.75.
+  - `zombie`: bocah penyeberang koki guru raja (atau `1` untuk polos), pose `zombie`. Tanpa darah. Untuk sembuh, buat tokoh manusia dengan baju sama lalu ganti di shot berikutnya dengan `masuk: 'kilat'`.
+  - `skin`: pahlawan ninja detektif penjelajah ilmuwan astronot robot hantu lentera ayam putri jaket.
+  - `lebat: 1` = rambut runcing tebal untuk tokoh biasa; `topeng: '#1f3fa8'`; `mata: '#22b8ff'` = warna iris.
+  - Skin baru: tambah satu baris di `SKIN` dan satu `if` di `skinTema()`. Benda menyala pakai `nyala(warna)`, api atau angin pakai `energi([tepi, tengah, inti], 0|1|2, 1)`.
+- Pendar cahaya, langit bergradasi, dan pantulan sudah otomatis. Elemen cahaya dan angin bagus di gaya malam; bayangan bagus di merah atau senja.
 - Kamera `muka` dengan pose `tunjuk` sering tertutup lengan; geser `sudut` 30-60. Di kota kamera harus di x -6..6 (gedung mulai x 6.2).
 
 ## Data episode
