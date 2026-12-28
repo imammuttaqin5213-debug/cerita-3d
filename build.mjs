@@ -47,6 +47,7 @@ const F = {
   wus: () => noise(0.5, (t) => Math.sin((Math.PI * t) / 0.5) ** 2 * 1.5, 0.16, 0.03),
   ngorok: () => { let y = 0; return gen(1.5, (t) => { y += 0.05 * (rnd() - y); return (y * 3 * (0.5 + 0.5 * Math.sin(TAU * 27 * t)) + 0.2 * ((((t * 62) % 1) * 2 - 1))) * Math.sin((Math.PI * t) / 1.5) ** 2 * 0.55; }); },
   boing: () => gen(0.5, (t) => Math.sin(TAU * (240 + 200 * Math.sin(t * 26) * Math.exp(-t * 5)) * t) * Math.exp(-t * 7) * 0.45),
+  klakson: () => gen(0.9, (t) => { const on = t < 0.3 || (t > 0.42 && t < 0.85); return on ? (Math.sign(Math.sin(TAU * 392 * t)) * 0.5 + Math.sign(Math.sin(TAU * 494 * t)) * 0.5) * 0.16 * Math.min(1, (t % 0.42) * 40) : 0; }),
   lonceng: () => gen(2.4, (t) => [523.3, 659.3, 784, 1046.5].reduce((q, f, i) => q + (t > i * 0.09 ? Math.sin(TAU * f * (t - i * 0.09)) * Math.exp(-(t - i * 0.09) * 2.6) : 0), 0) * 0.2),
 };
 const piano = (f, d = 1.8) => gen(d, (t) => (Math.sin(TAU * f * t) + 0.45 * Math.sin(TAU * f * 2 * t) * Math.exp(-t * 2) + 0.18 * Math.sin(TAU * f * 3 * t) * Math.exp(-t * 4)) * Math.exp(-t * 2) * Math.min(1, t * 160));
@@ -65,6 +66,6 @@ let last = 0, sh = 0; const parts = ins.concat([{ cut: nar.length / SR, dur: 0 }
 const vo = Float32Array.from(mix); let e = 0; for (let i = 0; i < N; i++) { e = Math.max(Math.abs(vo[i]), e * 0.99994); mix[i] = vo[i] + mus[i] * 0.62 * (1 - 0.45 * Math.min(1, e * 4)); }
 for (const s of sfx) add(mix, F[s.s](), s.t, (s.g ?? 1) * 0.42);
 fs.writeFileSync(`data/${id}.f32`, Buffer.from(mix.buffer)); run('ffmpeg', ['-v', 'error', '-y', '-f', 'f32le', '-ar', SR, '-ac', '1', '-i', `data/${id}.f32`, '-af', 'loudnorm=I=-14:TP=-1.2:LRA=9,volume=2dB,alimiter=limit=0.87:level=false,aresample=48000', '-ac', '2', `data/${id}.wav`]); fs.unlinkSync(`data/${id}.f32`);
-fs.writeFileSync(`data/${id}.json`, JSON.stringify({ judul: ep.judul, hook: ep.hook, set: ep.set, gaya: ep.gaya, olah: ep.olah, bahan: ep.bahan, papan: ep.papan, part: ep.part, kartu: ep.kartu, cast: ep.cast, shots, caps, dur, akhir }));
+fs.writeFileSync(`data/${id}.json`, JSON.stringify({ judul: ep.judul, hook: ep.hook, set: ep.set, gaya: ep.gaya, olah: ep.olah, bahan: ep.bahan, papan: ep.papan, part: ep.part, kartu: ep.kartu, cast: ep.cast, zebra: ep.zebra, lencana: ep.lencana, foto: ep.foto, shots, caps, dur, akhir }));
 console.log(id, 'durasi', dur.toFixed(1), 'shot', shots.length, 'kata tak cocok', miss, 'shot terpanjang', Math.max(...shots.map((s, i) => (shots[i + 1]?.t ?? akhir) - s.t)).toFixed(1));
 if (akhir < 50) throw Error('durasi isi di bawah 50 detik');

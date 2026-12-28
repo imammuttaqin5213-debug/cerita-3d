@@ -21,7 +21,7 @@ Ciri visual: tokoh besar di tengah, warna elemen menyala, wajah ekspresif, langi
 
 ## Zombie (wajib: AKHIR BAHAGIA, lucu atau haru, tanpa darah)
 - **Adikku Zombie Tiap Magrib**: tiap jam enam sore adik Raka berubah jadi zombie sampai subuh. Raka menyembunyikannya dari warga. Obatnya ternyata lagu nina bobo yang sudah lama tidak dinyanyikan. Akhir: adik sembuh, warga ikut bernyanyi.
-- **Zombie Penyeberang Jalan**: zombie muncul tiap pagi di depan sekolah dan semua lari. Ternyata dia dulu petugas penyeberang yang masih ingin menjaga anak-anak. Akhir: diterima lagi, dapat rompi baru.
+- **Zombie Penyeberang Jalan**: zombie muncul tiap pagi di depan sekolah dan semua lari. Ternyata dia dulu petugas penyeberang yang masih ingin menjaga anak-anak. Akhir: diterima lagi, dapat rompi baru. (dipakai: zombie-penyeberang)
 - **Kota Zombie, Obatnya Tawa**: semua orang jadi zombie karena lupa tertawa. Anak paling tidak lucu di kelas harus melucu untuk menyembuhkan kota. Akhir: tawa menular, semua sembuh.
 
 ## Tema lain yang berpotensi
@@ -34,5 +34,10 @@ Ciri visual: tokoh besar di tengah, warna elemen menyala, wajah ekspresif, langi
 - **Bulan Berhenti Berputar** (edukasi): tanya "bagaimana kalau", dijawab lewat petualangan. Periksa faktanya: Bulan menimbulkan pasang surut laut.
 - **Pahlawan Kostum Ayam** (lucu): anak salah pakai kostum di hari pahlawan sekolah, lalu benar-benar harus menolong.
 - **Robot yang Lupa Namanya** (persahabatan): robot tua hanya ingat satu hal, yaitu janji kepada seorang anak.
+
+## Ide baru (riset 28 Des 2026, ambil pola saja)
+- **Kebun Binatang Zombie Ngantuk** (zombie, lucu, edukasi): hewan kebun binatang jadi zombie lambat karena penjaganya begadang main ponsel dan lupa mematikan lampu sorot. Obatnya: gelap dan tidur cukup. Sains: cahaya malam mengganggu jam tidur hewan. Pola: makhluk lucu jadi zombie, akhir hangat.
+- **Kiamat Kecil di Kantin** (persahabatan, "kiamat yang menghangatkan"): banjir mengurung satu sekolah semalam; anak paling pelit di kelas ternyata menyimpan bekal untuk semua. Pola: krisis besar, akhir saling menolong.
+- **Kakak Robot Pengantar Bekal** (keluarga): robot rakitan kakak tiap pagi mengantar bekal adik, tapi sinyalnya hilang di jembatan. Pola: tokoh setia yang hampir dilupakan.
 
 Sesudah dipakai, tambahkan `(dipakai: nama-rilis)` di akhir barisnya. Tambah ide baru dari riset tiap run.

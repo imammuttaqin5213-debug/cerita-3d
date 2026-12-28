@@ -1,0 +1,48 @@
+import { cast } from './cast-zombie.mjs';
+const Z = (x, z, o = {}) => ({ p: [x, 0, z], r: -90, pose: 'zombie', f: 'serius', ...o });
+const TIGA = { seno: Z(4.6, 0.2, { pose: 'angkat' }), tini: Z(4.7, 1.8), harun: Z(4.6, 3.4, { pose: 'kertas' }) };
+const DM = { p: [-4.3, 0, 2.4], r: 90, f: 'serius' }, ND = { p: [-4.9, 0, 3.4], r: 110, f: 'takut' };
+const SR = { judul: 'SURAT', baris: ['LAMPU LALU LINTAS|SUDAH DIPASANG.', 'BAPAK TIDAK|DIBUTUHKAN LAGI.'] };
+export default {
+  judul: 'ZOMBIE PENYEBERANG', part: 2, hook: 'ZOMBIENYA|NAMBAH DUA!', wav: 'au/zp2.wav', words: 'au/zp2.words.json', speed: 1.1, cast,
+  set: 'kota', gaya: 'siang', bahan: 'biasa', zebra: 1, foto: 'SD PELITA 1995', papan: 'SELAMAT JALAN|PAK HARUN', hot: ['tiga', 'zombie', 'dilupakan', 'jaring', 'mati', 'surat'],
+  text: 'Pagi ini, zombie di depan sekolah bukan satu, tapi tiga! Pak Seno masih memegang papan STOP. Di sebelahnya ada Bu Tini, juru masak kantin, dengan topi koki raksasa. Lalu Pak Harun, guru paling tua, yang masih membawa buku absen. Warga panik. Ada yang memukul panci, ada yang menelepon petugas. Tapi Dimas memperhatikan sesuatu. Ketiga zombie itu tidak mengejar siapa pun. Bu Tini menyodorkan sepiring nasi goreng. Pak Harun memanggil nama murid satu per satu, padahal tidak ada yang menjawab. Sore itu, Dimas dan Nadia mengikuti Pak Seno pulang. Rumahnya kecil dan sepi. Di dinding ada foto anak-anak yang menyeberang sambil tersenyum. Di meja ada sepucuk surat. Lampu lalu lintas otomatis sudah dipasang. Bapak tidak dibutuhkan lagi. Nadia menutup mulutnya. Kantin Bu Tini juga sepi sejak ada jajanan baru. Pak Harun pensiun, dan tidak ada yang datang ke perpisahannya. Mereka tidak digigit siapa pun. Mereka berubah karena merasa dilupakan. Tiba-tiba ponsel Nadia berbunyi. Besok pagi, petugas datang membawa jaring untuk menangkap ketiga zombie itu. Dan lampu lalu lintas di depan sekolah, mati.',
+  dialog: [{ wav: 'au/t/z2a.wav', siapa: 'tini', teks: 'Nasiii... gorenggg... masih hangaaat...', setelah: 'nasi goreng' }, { wav: 'au/t/z2b.wav', siapa: 'harun', teks: 'Dimaaas...? Nadiaaa...? Hadiiir...?', setelah: 'satu per satu' }, { wav: 'au/t/z2c.wav', siapa: 'dimas', teks: 'Mereka bukan jahat... mereka cuma kesepian.', setelah: 'merasa dilupakan' }],
+  kartu: ['BERSAMBUNG', 'BISAKAH MEREKA', 'DISELAMATKAN?', 'LANJUT PART 3'],
+  shots: [
+    { at: 0, masuk: 'zum', cam: { p: [-0.4, 1.7, 4.6], p2: [0.6, 1.6, 3.6], l: [4.6, 1.6, 1.6], fov: 52 }, act: TIGA, fx: { guncang: 0.06, terus: 1, ledak: '#7dff6a' } },
+    { at: 'pak seno masih', cam: { muka: 'seno', jarak: 3.4, jarak2: 2.8, sudut: 25 }, act: TIGA },
+    { at: 'di sebelahnya', masuk: 'zum', cam: { muka: 'tini', jarak: 3.6, jarak2: 3, sudut: -20, naik: 0.3 }, act: TIGA },
+    { at: 'lalu pak harun', cam: { muka: 'harun', jarak: 3.4, jarak2: 2.8, sudut: -25, sudut2: -10 }, act: TIGA },
+    { at: 'warga panik', masuk: 'cambuk', cam: { p: [-1, 1.8, 6], p2: [-1.2, 1.8, 5.4], l: [-4.6, 1.4, 1.6], fov: 50 }, act: { ibu: { p: [-4.6, 0, 1.2], r: 70, pose: 'pegang', f: 'takut' }, k1: { p: [-4.2, 0, 3], r: 90, pose: 'kaget', f: 'kaget' }, k2: { p: [-5.2, 0, 3.6], r: 120, pose: 'gemetar', f: 'takut' } }, fx: { guncang: 0.05 } },
+    { at: 'ada yang menelepon', cam: { muka: 'wulan', jarak: 3.4, jarak2: 2.8, sudut: 35 }, act: { wulan: { p: [-4.8, 0, 0.4], r: 90, pose: 'telepon', f: 'takut' } } },
+    { at: 'tapi dimas', masuk: 'zum', cam: { muka: 'dimas', jarak: 3.4, jarak2: 2.7, sudut: -25 }, act: { dimas: DM, nadia: ND } },
+    { at: 'ketiga zombie', cam: { p: [-2, 2.8, 7], p2: [-1.2, 2.6, 6.4], l: [4.6, 1.2, 1.8], fov: 50 }, act: { ...TIGA, dimas: DM, nadia: ND } },
+    { at: 'bu tini menyodorkan', cam: { muka: 'tini', jarak: 3.2, jarak2: 2.6, sudut: 30 }, act: { ...TIGA, tini: Z(4.7, 1.8, { pose: 'tunjuk', bawa: 'piring', f: 'senang' }) } },
+    { at: '@1', cam: { muka: 'tini', jarak: 2.8, jarak2: 2.4, sudut: -15 }, act: { ...TIGA, tini: Z(4.7, 1.8, { pose: 'tunjuk', bawa: 'piring', f: 'senang' }) } },
+    { at: 'pak harun memanggil', cam: { muka: 'harun', jarak: 3.2, jarak2: 2.7, sudut: 30 }, act: TIGA },
+    { at: '@2', cam: { muka: 'harun', jarak: 2.9, jarak2: 2.4, sudut: -20 }, act: { ...TIGA, harun: Z(4.6, 3.4, { pose: 'kertas', f: 'sedih' }) } },
+    { at: 'padahal tidak', cam: { p: [1.0, 2.4, -0.6], p2: [1.4, 2.3, 0], l: [4.6, 1.4, 3.4], fov: 46 }, act: { harun: Z(4.6, 3.4, { pose: 'kertas', f: 'sedih' }) }, fx: { gelap: 1 } },
+    { at: 'sore itu', set: 'kampung', gaya: 'senja', masuk: 'cambuk', cam: { p: [5.2, 1.7, 11], p2: [5.4, 1.7, 9.5], l: [7, 1.3, -4], fov: 48 }, act: { seno: Z(7, 0, { to: [7, 0, -8], r: 180, pose: 'zombie' }), dimas: { p: [7.6, 0, 6.5], to: [7.5, 0, -0.5], r: 180, f: 'serius' }, nadia: { p: [6.5, 0, 7.2], to: [6.5, 0, 0.2], r: 180, f: 'takut' } } },
+    { at: 'rumahnya kecil', set: 'kampung', gaya: 'senja', cam: { p: [6.2, 2.2, -1.5], p2: [6.6, 2.1, -2.5], l: [11.5, 1.8, -8], fov: 50 }, act: { seno: Z(9.4, -8, { to: [10.4, 0, -8], r: 90 }) } },
+    { at: 'di dinding', set: 'rumah', masuk: 'zum', cam: { p: [0.4, 2.7, -1.6], p2: [0.2, 2.8, -2.4], l: [0, 2.9, -4.3], fov: 44 }, act: {} },
+    { at: 'sambil tersenyum', set: 'rumah', cam: { p: [2.6, 2.4, 2.6], p2: [2.2, 2.3, 2.2], l: [-0.6, 1.8, -2.4], fov: 50 }, act: { dimas: { p: [-0.4, 0, -2.4], r: 180, f: 'sedih' }, nadia: { p: [-1.6, 0, -2.0], r: 170, f: 'sedih' } } },
+    { at: 'di meja', set: 'rumah', cam: { p: [0, 2.6, 3.4], l: [0, 2.2, -1], fov: 50 }, act: {}, kertas: { ...SR, n: 0, masuk: 1 } },
+    { at: 'lampu lalu lintas', set: 'rumah', cam: { p: [0, 2.6, 3.4], l: [0, 2.2, -1], fov: 50 }, act: {}, kertas: { ...SR, n: 1 } },
+    { at: 'bapak tidak', set: 'rumah', cam: { p: [0, 2.6, 3.4], l: [0, 2.2, -1], fov: 50 }, act: {}, kertas: { ...SR, n: 2 }, fx: { gelap: 1 } },
+    { at: 'nadia menutup', set: 'rumah', cam: { muka: 'nadia', jarak: 3, jarak2: 2.5, sudut: 20 }, act: { nadia: { p: [-1.6, 0, 1.2], r: 20, pose: 'pegang', f: 'sedih' } }, fx: { nangis: 'nadia' } },
+    { at: 'kantin bu', set: 'sekolah', olah: 'bw', masuk: 'kilat', cam: { muka: 'tiniM', jarak: 3.8, jarak2: 3, sudut: 30 }, act: { tiniM: { p: [3, 0, -8.5], r: 10, pose: 'tunjuk', bawa: 'piring', f: 'sedih' } } },
+    { at: 'pak harun pensiun', set: 'kelas', olah: 'bw', cam: { p: [0.4, 2.8, 4.6], p2: [0.2, 2.5, 3.2], l: [0, 1.7, -3.6], fov: 50 }, act: { haruM: { p: [1.9, 0, -3.8], r: -10, f: 'sedih' } } },
+    { at: 'mereka tidak digigit', set: 'rumah', cam: { muka: 'seno', jarak: 3.6, jarak2: 3, sudut: 35 }, act: { seno: { p: [2.15, 0, -0.18], r: -100, pose: 'duduk', f: 'sedih' } }, fx: { nangis: 'seno' } },
+    { at: 'mereka berubah', set: 'rumah', masuk: 'zum', cam: { muka: 'dimas', jarak: 3.2, jarak2: 2.6, sudut: -20 }, act: { dimas: { p: [-0.6, 0, 1.6], r: 150, f: 'sedih' } } },
+    { at: '@3', set: 'rumah', cam: { muka: 'dimas', jarak: 2.8, jarak2: 2.3, sudut: 15 }, act: { dimas: { p: [-0.6, 0, 1.6], r: 150, f: 'haru' } } },
+    { at: 'tibatiba ponsel', set: 'rumah', masuk: 'glitch', cam: { muka: 'nadia', jarak: 3.2, jarak2: 2.7, sudut: -30 }, act: { nadia: { p: [-1.6, 0, 1.2], r: 20, pose: 'kertas', f: 'kaget' } }, fx: { guncang: 0.08 } },
+    { at: 'besok pagi', gaya: 'merah', cam: { muka: 'petugas', jarak: 4.2, jarak2: 3.2, sudut: 30, sudut2: 10 }, act: { petugas: { p: [-4.4, 0, 1.4], r: 90, bawa: 'jaring', f: 'serius' } }, lampu: 'kedip' },
+    { at: 'untuk menangkap', gaya: 'merah', masuk: 'cambuk', cam: { p: [-0.6, 1.0, 4.4], p2: [-0.9, 0.9, 3.8], l: [-4.4, 2.6, 1.4], fov: 55 }, act: { petugas: { p: [-4.4, 0, 1.4], r: 90, pose: 'angkat', bawa: 'jaring', f: 'serius' } }, lampu: 'kedip', fx: { guncang: 0.06 } },
+    { at: 'dan lampu', gaya: 'malam', cam: { p: [2.2, 4.2, 9], p2: [2.6, 4.4, 7.8], l: [3.75, 4.5, 4.4], fov: 40 }, act: {}, lampu: 'kedip', fx: { gelap: 1 } },
+    { at: 'sekolah mati', gaya: 'malam', masuk: 'glitch', cam: { p: [2.6, 4.4, 7.8], p2: [2.8, 4.5, 7.2], l: [3.75, 4.5, 4.4], fov: 40 }, act: {}, lampu: 'mati', fx: { gelap: 1, guncang: 0.1 } },
+  ],
+  sfx: [{ at: 0, s: 'jreng', g: 1.2 }, { at: 0, s: 'boing', d: 0.4 }, { at: 'di sebelahnya', s: 'boing', g: 0.6 }, { at: 'warga panik', s: 'titir', g: 0.6 }, { at: 'ada yang menelepon', s: 'klik' }, { at: 'tapi dimas', s: 'dug', g: 0.6 }, { at: 'bu tini menyodorkan', s: 'lonceng', g: 0.6 }, { at: 'sore itu', s: 'wus' }, { at: 'rumahnya kecil', s: 'kriet', g: 0.7 }, { at: 'di meja', s: 'kresek' }, { at: 'kantin bu', s: 'wus', g: 0.6 }, { at: 'tibatiba ponsel', s: 'lonceng', g: 1.1 }, { at: 'tibatiba ponsel', s: 'klik', d: 0.3 }, { at: 'besok pagi', s: 'jreng', g: 0.9 }, { at: 'dan lampu', s: 'naik' }, { at: 'sekolah mati', s: 'brak', g: 1.1 }, { at: 'sekolah mati', s: 'jreng', g: 1.2, d: 0.2 }],
+  musik: [{ at: 0, m: 'lucu' }, { at: 'tapi dimas', m: 'misteri' }, { at: 'sore itu', m: 'misteri' }, { at: 'di meja', m: 'haru' }, { at: 'tibatiba ponsel', m: 'tegang' }],
+  jangkrik: 0,
+};
