@@ -25,6 +25,10 @@ Isi: `engine.js` (dunia, tokoh, kamera, cahaya, caption), `build.mjs` (linimasa,
 - `masuk` (per shot, transisi): `zum`, `putar`, `cambuk`, `glitch`, `kilat`. Pakai di momen penting, bukan tiap shot.
 - `fx` tambahan: `garis: 1` (garis kecepatan), `ledak: 1` atau warna, `petir: 1`. Pose tambahan: `tinju angkat jatuh joget`. Kamera `sudut2` = mengitari tokoh.
 - Aura membuat warna tokoh pucat di gaya terang; pakai sebentar.
+- Tambahan seri "Tangan Magnet": `set: 'sekolah'` (lapangan, gedung, tiang bendera di z -5; `tiang: [derajat awal, akhir]` memiringkan tiang ke +z). `fx.tarik: ['nama', jumlah, [x,y,z] asal, sebaran]` + `tarikCepat` = benda besi terbang menempel ke tangan kanan tokoh. `act.bawa`: batu kaleng kompas teh obeng (di tangan), `act.kepala: 'gelas'`. `batu: { p, to, s, lin }` = batu meteor bercahaya di dunia. `kompas: [sudut awal, akhir]` dan `diagram: 'tarik'|'tolak'` = grafik edukasi 2D. `fx.geser` menggeser mobil di kota. Opsi tokoh: `kuncir`, `kacamata`, `gesper`.
+- **Skin elemen**: `elemen: 'api'` di `cast` (api air es petir angin tanah daun cahaya bayangan) memberi baju, rambut, warna mata, mahkota, lambang dada, dan partikel yang mengelilingi tokoh. `baju`, `rambut`, dll. boleh ditimpa. `act.jurus: 1` = elemen menyala di kedua tangan; `act.jurus: [x,y,z]` = semburan dari tangan kanan ke titik itu (pakai pose `tunjuk`, hadapkan `r` ke sana). Bayangan bagus di gaya terang, cahaya bagus di gaya malam.
+- **Skin zombie**: `zombie: 1` di `cast` (kulit hijau, jahitan, gigi satu, baju sobek; tanpa darah) dan pose `zombie` (tangan ke depan, sempoyongan). Untuk berubah atau sembuh, buat dua tokoh di `cast` (versi zombie dan manusia) dengan baju sama, lalu ganti di shot berikutnya dengan `masuk: 'kilat'`.
+- Kamera `muka` dengan pose `tunjuk` sering tertutup lengan; geser `sudut` 30-60. Di kota kamera harus di x -6..6 (gedung mulai x 6.2).
 
 ## Data episode
 - `at`: 1-3 kata berurutan dari naskah (huruf kecil, tanpa tanda baca; `tiba-tiba` ditulis `tibatiba`), `0` untuk awal, atau `'@1'` untuk dialog sisipan ke-1. Urutan harus maju.
