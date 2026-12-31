@@ -14,7 +14,7 @@ Ambil POLA-nya saja. Judul, tokoh, dialog, adegan, dan akhir cerita harus buatan
 Ciri visual: tokoh besar di tengah, warna elemen menyala, wajah ekspresif, langit cerah atau malam pekat. Durasi yang ramai umumnya 105-180 detik; untuk kita 75-110 detik per part.
 
 ## Elemen (wajib: elemen terlihat, tiap tokoh punya skin sendiri)
-- **Elemen Abu**: di umur 12 tiap anak menerima elemen. Sari cuma dapat abu, sisa api. Saat sawah desa mati, abunya yang menyuburkan tanah. Sains: abu vulkanik kaya mineral. Tokoh: tanah, api, air, daun.
+- **Elemen Abu**: di umur 12 tiap anak menerima elemen. Sari cuma dapat abu, sisa api. Saat sawah desa mati, abunya yang menyuburkan tanah. Sains: abu vulkanik kaya mineral. Tokoh: tanah, api, air, daun. (dipakai: elemen-abu)
 - **Sebangku Api dan Es**: dua murid yang bermusuhan dipaksa sebangku. Setiap bersentuhan muncul uap. Saat listrik desa padam, uap mereka memutar turbin. Sains: uap memutar pembangkit.
 - **Petir yang Takut Guntur**: anak petir takut suaranya sendiri. Dia belajar menghitung jeda kilat dan guntur untuk menolong adiknya. Sains: cahaya lebih cepat dari suara. Jangan tampilkan anak bermain di luar saat badai.
 - **Penjaga Bayangan**: anak elemen bayangan dijauhi karena dikira jahat, padahal bayangannya meneduhkan orang saat matahari terlalu panas.
@@ -39,5 +39,10 @@ Ciri visual: tokoh besar di tengah, warna elemen menyala, wajah ekspresif, langi
 - **Kebun Binatang Zombie Ngantuk** (zombie, lucu, edukasi): hewan kebun binatang jadi zombie lambat karena penjaganya begadang main ponsel dan lupa mematikan lampu sorot. Obatnya: gelap dan tidur cukup. Sains: cahaya malam mengganggu jam tidur hewan. Pola: makhluk lucu jadi zombie, akhir hangat.
 - **Kiamat Kecil di Kantin** (persahabatan, "kiamat yang menghangatkan"): banjir mengurung satu sekolah semalam; anak paling pelit di kelas ternyata menyimpan bekal untuk semua. Pola: krisis besar, akhir saling menolong.
 - **Kakak Robot Pengantar Bekal** (keluarga): robot rakitan kakak tiap pagi mengantar bekal adik, tapi sinyalnya hilang di jembatan. Pola: tokoh setia yang hampir dilupakan.
+
+## Ide baru (riset 31 Des 2026, ambil pola saja)
+- **Enam Naga Kecil, Satu Telur Kosong** (elemen, pola "tim elemen bayi + satu yang belum menetas"): lima anak elemen menjaga telur yang tak kunjung menetas; ternyata isinya elemen cahaya yang hanya muncul saat mereka berhenti bertengkar. Akhir: menetas di puncak, menyatukan tim.
+- **Hujan Abu di Hari Ujian** (edukasi, keselamatan): sekolah terkena hujan abu tipis; murid belajar memakai masker, menutup air minum, dan tetap di dalam ruangan. Fakta wajib dicek: abu segar bisa masam dan mengganggu napas, manfaat suburnya baru terasa jangka panjang.
+- **Zombie Petani yang Lupa Panen** (zombie, lucu): orang-orangan sawah hidup jadi zombie lambat yang menjaga padi dari burung; warga takut, padahal dia cuma ingin diajak makan bersama saat panen. Akhir bahagia: pesta panen.
 
 Sesudah dipakai, tambahkan `(dipakai: nama-rilis)` di akhir barisnya. Tambah ide baru dari riset tiap run.

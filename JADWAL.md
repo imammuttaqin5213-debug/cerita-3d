@@ -7,7 +7,7 @@ Rutinitas mengambil baris pertama yang tanggalnya masih kosong di Metricool. Bol
 | 28-30 Des | Horor | Peronda Kelima | biasa (terjadwal) |
 | 31 Des-2 Jan | Kekuatan, edukasi | Tangan Magnet | biasa (terjadwal) |
 | 3 Jan-5 Jan | Zombie | Zombie Penyeberang Jalan | zombie penyeberang, guru, koki; jaket (terjadwal) |
-| 6 Jan-8 Jan | Elemen | Elemen Abu | elemen tanah, api, air, daun |
+| 6 Jan-8 Jan | Elemen | Elemen Abu | elemen abu (baru), tanah, api, air, daun (terjadwal) |
 | 9 Jan-11 Jan | Horor ringan | Jangan Jawab Panggilan Ketiga | lentera, hantu |
 | 12 Jan-14 Jan | Edukasi | Bulan Berhenti Berputar (dampaknya pada pasang surut) | astronot, ilmuwan, robot |
 | 15 Jan-17 Jan | Zombie | Kota Zombie, Obatnya Tawa | zombie bocah, raja, koki; ayam |
